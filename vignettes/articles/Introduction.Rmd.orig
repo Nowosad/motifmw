@@ -67,7 +67,17 @@ lc18 = crop(lc18, ext(-7e6, -67e5, -13e5, -1e6))
 plot(c(lc92, lc18))
 ```
 
-This area was mostly covered by the forest (green color) in 1992, but in 2018, it was mostly covered by  agriculture (yellow).
+From 1992 to 2018, forest cover (green) fell from 86% to 65% of the area, while agricultural land (yellow) increased from 14% to 34%.
+
+Before comparing the maps, we check that their grids align and keep only cells observed in both years.
+Both maps use the same land cover codes, so we use their union to keep the signature layers in the same order.
+
+```{r prepare}
+stopifnot(compareGeom(lc92, lc18, tolerance = 1e-6))
+lc92 = mask(lc92, lc18)
+lc18 = mask(lc18, lc92)
+classes = union(unique(lc92)[[1]], unique(lc18)[[1]])
+```
 
 ## Local spatial pattern signature
 
@@ -76,8 +86,8 @@ The function requires two arguments: `x` -- a raster dataset, and `window` -- a 
 
 ## Square window
 
-Let's start with an example using a square window of size 11 by 11 cells, which can be defined with the `matrix()` function.
-This means that a spatial signature for each cell will be calculated based on the 11 by 11 cells around it (5 cells in each direction).
+Let's start with an example using a square window of size 21 by 21 cells, which can be defined with the `matrix()` function.
+This means that a spatial signature for each cell will be calculated based on the 21 by 21 cells around it (10 cells in each direction).
 
 ```{r}
 window_size = 21
@@ -86,21 +96,22 @@ plot(rast(window))
 ```
 
 Next, we calculate the local spatial pattern signature for both land cover raster datasets using the `lsp_signature_mw()` function.
-This operation may take about a minute as we need to calculate the spatial signature in the 21 by 21 cells window for each of the 1,000,000 cells in the raster dataset.^[The calculation time would increase with the number of cells in the raster dataset and the size of the window.]
+We set `threshold = 0` to use only complete windows, excluding the outer 10 rows and columns along each edge.
+This leaves 980 by 980 cells for comparison.
 
 ```{r}
-lc92s = motifmw::lsp_signature_mw(x = lc92, window = window)
-lc18s = motifmw::lsp_signature_mw(x = lc18, window = window)
+lc92s = motifmw::lsp_signature_mw(x = lc92, window = window, classes = classes, threshold = 0)
+lc18s = motifmw::lsp_signature_mw(x = lc18, window = window, classes = classes, threshold = 0)
 ```
 
 The output of the `lsp_signature_mw()` function in this case is a raster dataset with 28 layers, where each layer represents a different part of the spatial signature.
 
 Finally, we can compare the spatial patterns of the two land cover raster datasets using the `spq_compare()` function from the **spquery** package.
-This function calculates the Jensen-Shannon divergence between the two spatial signatures, which is a measure of the similarity between two probability distributions.
-The lower the value, the more similar the spatial patterns of the two raster datasets.^[To be precise, in this case lower the value, the fewer changes occur between 1992 and 2018.]
+We calculate the Jensen-Shannon divergence in bits (`unit = "log2"`), with values ranging from 0 to 1.
+The lower the value, the more similar the spatial patterns of the two raster datasets.
 
 ```{r}
-lc_compare = spq_compare(lc92s, lc18s, dist_fun = "jensen-shannon")
+lc_compare = spq_compare(lc92s, lc18s, dist_fun = "jensen-shannon", unit = "log2")
 plot(lc_compare)
 ```
 
@@ -108,11 +119,10 @@ plot(lc_compare)
 
 Although the square window is the most common choice, it is not the best option in all cases: it uses values from the corners of the window, which are further away from the center cell.
 An alternative is to use a circular window, which can be created using the `focalMat()` function from the **terra** package.
-Here, we create a circular window with a radius of 10 cells.
+Here, we create a circular window with a radius of 10 cells (3000 m).
 
 ```{r}
-window2 = focalMat(rast(window), d = 10, type = "circle", fillNA = TRUE)
-window2[window2 > 0] = 1
+window2 = focalMat(lc92, d = 3000, type = "circle", fillNA = TRUE)
 plot(rast(window2))
 ```
 
@@ -122,9 +132,9 @@ The next steps are the same as before:
 2. we compare the spatial patterns of the two land cover raster datasets using the `spq_compare()` function
 
 ```{r}
-lc92s2 = lsp_signature_mw(x = lc92, window = window2)
-lc18s2 = lsp_signature_mw(x = lc18, window = window2)
-lc_compare2 = spq_compare(lc92s2, lc18s2, dist_fun = "jensen-shannon")
+lc92s2 = lsp_signature_mw(x = lc92, window = window2, classes = classes, threshold = 0)
+lc18s2 = lsp_signature_mw(x = lc18, window = window2, classes = classes, threshold = 0)
+lc_compare2 = spq_compare(lc92s2, lc18s2, dist_fun = "jensen-shannon", unit = "log2")
 plot(lc_compare2)
 ```
 
@@ -160,7 +170,7 @@ lc92sb = terra::focal(x = lc92, w = dim(window), silent = FALSE,
                       fun = calculate_cove_focal, raster_window = window)
 lc18sb = terra::focal(x = lc18, w = dim(window), silent = FALSE, 
                       fun = calculate_cove_focal, raster_window = window)
-lc_compare1b = spq_compare(lc92sb, lc18sb, dist_fun = "jensen-shannon")
+lc_compare1b = spq_compare(lc92sb, lc18sb, dist_fun = "jensen-shannon", unit = "log2")
 })
 plot(c(lc_compare - lc_compare1b))
 ```
