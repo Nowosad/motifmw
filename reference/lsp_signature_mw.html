@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">motifmw</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -59,11 +59,13 @@
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>SpatRaster</p></dd>
+<dd><p>Single-layer <code>SpatRaster</code> with integer class codes.</p></dd>
 
 
 <dt id="arg-window">window<a class="anchor" aria-label="anchor" href="#arg-window"></a></dt>
-<dd><p>Moving window matrix.</p></dd>
+<dd><p>Numeric matrix with an odd number of rows and columns.
+Use one positive value for included cells and zero or <code>NA</code> elsewhere.
+Circular masks from <code><a href="https://rspatial.github.io/terra/reference/focalMat.html" class="external-link">terra::focalMat()</a></code> can be used directly.</p></dd>
 
 
 <dt id="arg-neighbourhood">neighbourhood<a class="anchor" aria-label="anchor" href="#arg-neighbourhood"></a></dt>
@@ -79,7 +81,8 @@
 
 
 <dt id="arg-classes">classes<a class="anchor" aria-label="anchor" href="#arg-classes"></a></dt>
-<dd><p>Which classes (categories) should be analyzed? The default is NULL, which means that the classes are calculated directly from the input data and all of them are used in the calculations.</p></dd>
+<dd><p>Which classes (categories) should be analyzed? The default is NULL, which means that the classes are calculated directly from the input data and all of them are used in the calculations.
+When comparing rasters, supply the same class codes in the same order.</p></dd>
 
 
 <dt id="arg-threshold">threshold<a class="anchor" aria-label="anchor" href="#arg-threshold"></a></dt>

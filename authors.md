@@ -11,12 +11,12 @@ Source:
 [`DESCRIPTION`](https://github.com/Nowosad/motifmw/blob/main/DESCRIPTION)
 
 Nowosad J (2026). *motifmw: Local Pattern Analysis in Moving Window*. R
-package version 0.0.1, <http://jakubnowosad.com/motifmw/>.
+package version 0.0.2, <https://jakubnowosad.com/motifmw/>.
 
     @Manual{,
       title = {motifmw: Local Pattern Analysis in Moving Window},
       author = {Jakub Nowosad},
       year = {2026},
-      note = {R package version 0.0.1},
-      url = {http://jakubnowosad.com/motifmw/},
+      note = {R package version 0.0.2},
+      url = {https://jakubnowosad.com/motifmw/},
     }

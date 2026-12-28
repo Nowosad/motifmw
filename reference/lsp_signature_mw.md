@@ -22,11 +22,15 @@ lsp_signature_mw(
 
 - x:
 
-  SpatRaster
+  Single-layer `SpatRaster` with integer class codes.
 
 - window:
 
-  Moving window matrix.
+  Numeric matrix with an odd number of rows and columns. Use one
+  positive value for included cells and zero or `NA` elsewhere. Circular
+  masks from
+  [`terra::focalMat()`](https://rspatial.github.io/terra/reference/focalMat.html)
+  can be used directly.
 
 - neighbourhood:
 
@@ -47,7 +51,8 @@ lsp_signature_mw(
 
   Which classes (categories) should be analyzed? The default is NULL,
   which means that the classes are calculated directly from the input
-  data and all of them are used in the calculations.
+  data and all of them are used in the calculations. When comparing
+  rasters, supply the same class codes in the same order.
 
 - threshold:
 

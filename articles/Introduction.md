@@ -17,7 +17,6 @@ packages can be installed from GitHub using the `remotes` package, while
 the **terra** package can be installed from CRAN.
 
 ``` r
-
 remotes::install_github("nowosad/motifmw")
 remotes::install_github("nowosad/spquery")
 ```
@@ -25,7 +24,6 @@ remotes::install_github("nowosad/spquery")
 ## Packages and data
 
 ``` r
-
 library(motifmw)
 library(spquery)
 library(terra)
@@ -37,7 +35,6 @@ the other from 2018. The datasets and their color tables are available
 from the Open Science Framework (OSF) repository.
 
 ``` r
-
 lc92 = rast("https://osf.io/download/tjzwe/")
 lc18 = rast("https://osf.io/download/wdzy6/")
 coltb = read.csv("https://osf.io/download/2qd5k/")[c("value", "color")]
@@ -52,7 +49,6 @@ For the examples below, we will crop the original data to a smaller area
 of 1000 by 1000 cells.
 
 ``` r
-
 lc92 = crop(lc92, ext(-7e6, -67e5, -13e5, -1e6))
 lc18 = crop(lc18, ext(-7e6, -67e5, -13e5, -1e6))
 plot(c(lc92, lc18))
@@ -66,7 +62,7 @@ area, while agricultural land (yellow) increased from 14% to 34%.
 ## Local spatial pattern signature
 
 The main function in the **motifmw** package is
-[`lsp_signature_mw()`](http://jakubnowosad.com/motifmw/reference/lsp_signature_mw.md),
+[`lsp_signature_mw()`](https://jakubnowosad.com/motifmw/reference/lsp_signature_mw.md),
 which calculates the local spatial pattern signature (called a
 co-occurrence vector, cove, learn more at
 <https://jakubnowosad.com/comat/articles/coma.html>) of a raster dataset
@@ -83,7 +79,6 @@ that a spatial signature for each cell will be calculated based on the
 21 by 21 cells around it (10 cells in each direction).
 
 ``` r
-
 window_size = 21
 window = matrix(1, nrow = window_size, ncol = window_size)
 plot(rast(window))
@@ -93,7 +88,7 @@ plot(rast(window))
 
 Next, we calculate the local spatial pattern signature for both land
 cover raster datasets using the
-[`lsp_signature_mw()`](http://jakubnowosad.com/motifmw/reference/lsp_signature_mw.md)
+[`lsp_signature_mw()`](https://jakubnowosad.com/motifmw/reference/lsp_signature_mw.md)
 function. This operation may take about a minute as we need to calculate
 the spatial signature in the 21 by 21 cells window for each of the
 1,000,000 cells in the raster dataset.[^1] We set `threshold = 0` to use
@@ -101,13 +96,13 @@ only complete windows, excluding the outer 10 rows and columns along
 each edge. This leaves 980 by 980 cells for comparison.
 
 ``` r
-
+classes = union(unique(lc92)[[1]], unique(lc18)[[1]])
 lc92s = motifmw::lsp_signature_mw(x = lc92, window = window, classes = classes, threshold = 0)
 lc18s = motifmw::lsp_signature_mw(x = lc18, window = window, classes = classes, threshold = 0)
 ```
 
 The output of the
-[`lsp_signature_mw()`](http://jakubnowosad.com/motifmw/reference/lsp_signature_mw.md)
+[`lsp_signature_mw()`](https://jakubnowosad.com/motifmw/reference/lsp_signature_mw.md)
 function in this case is a raster dataset with 28 layers, where each
 layer represents a different part of the spatial signature.
 
@@ -121,7 +116,6 @@ Jensen-Shannon divergence in bits (`unit = "log2"`), with values ranging
 from 0 to 1.
 
 ``` r
-
 lc_compare = spq_compare(lc92s, lc18s, dist_fun = "jensen-shannon", unit = "log2")
 plot(lc_compare)
 ```
@@ -139,7 +133,6 @@ function from the **terra** package. Here, we create a circular window
 with a radius of 10 cells (3000 m).
 
 ``` r
-
 window2 = focalMat(lc92, d = 3000, type = "circle", fillNA = TRUE)
 plot(rast(window2))
 ```
@@ -150,13 +143,12 @@ The next steps are the same as before:
 
 1.  we calculate the local spatial pattern signature for both land cover
     raster datasets using the
-    [`lsp_signature_mw()`](http://jakubnowosad.com/motifmw/reference/lsp_signature_mw.md)
+    [`lsp_signature_mw()`](https://jakubnowosad.com/motifmw/reference/lsp_signature_mw.md)
     function
 2.  we compare the spatial patterns of the two land cover raster
     datasets using the `spq_compare()` function
 
 ``` r
-
 lc92s2 = lsp_signature_mw(x = lc92, window = window2, classes = classes, threshold = 0)
 lc18s2 = lsp_signature_mw(x = lc18, window = window2, classes = classes, threshold = 0)
 lc_compare2 = spq_compare(lc92s2, lc18s2, dist_fun = "jensen-shannon", unit = "log2")
@@ -170,7 +162,6 @@ window, but some differences can be observed. We can see them better by
 plotting the difference between the two maps.
 
 ``` r
-
 plot(c(lc_compare - lc_compare2))
 ```
 

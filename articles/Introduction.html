@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">motifmw</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -91,7 +91,7 @@ GitHub using the <code>remotes</code> package, while the
 <h2 id="packages-and-data">Packages and data<a class="anchor" aria-label="anchor" href="#packages-and-data"></a>
 </h2>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="http://jakubnowosad.com/motifmw/">motifmw</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://jakubnowosad.com/motifmw/">motifmw</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">spquery</span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://rspatial.org/" class="external-link">terra</a></span><span class="op">)</span></span></code></pre></div>
 <p>The <strong>motifmw</strong> approach is suitable for categorical
@@ -149,7 +149,8 @@ cells in the raster dataset and the size of the window.&lt;/p&gt;"><sup>1</sup><
 outer 10 rows and columns along each edge. This leaves 980 by 980 cells
 for comparison.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">lc92s</span> <span class="op">=</span> <span class="fu">motifmw</span><span class="fu">::</span><span class="fu"><a href="../reference/lsp_signature_mw.html">lsp_signature_mw</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">lc92</span>, window <span class="op">=</span> <span class="va">window</span>, classes <span class="op">=</span> <span class="va">classes</span>, threshold <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">classes</span> <span class="op">=</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/union.html" class="external-link">union</a></span><span class="op">(</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">lc92</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">lc18</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">lc92s</span> <span class="op">=</span> <span class="fu">motifmw</span><span class="fu">::</span><span class="fu"><a href="../reference/lsp_signature_mw.html">lsp_signature_mw</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">lc92</span>, window <span class="op">=</span> <span class="va">window</span>, classes <span class="op">=</span> <span class="va">classes</span>, threshold <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
 <span><span class="va">lc18s</span> <span class="op">=</span> <span class="fu">motifmw</span><span class="fu">::</span><span class="fu"><a href="../reference/lsp_signature_mw.html">lsp_signature_mw</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">lc18</span>, window <span class="op">=</span> <span class="va">window</span>, classes <span class="op">=</span> <span class="va">classes</span>, threshold <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span></code></pre></div>
 <p>The output of the <code><a href="../reference/lsp_signature_mw.html">lsp_signature_mw()</a></code> function in this
 case is a raster dataset with 28 layers, where each layer represents a

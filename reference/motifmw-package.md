@@ -8,7 +8,7 @@ signatures based on a co-occurrence matrix.
 
 Useful links:
 
-- <http://jakubnowosad.com/motifmw/>
+- <https://jakubnowosad.com/motifmw/>
 
 - Report bugs at <https://github.com/Nowosad/motifmw/issues>
 
