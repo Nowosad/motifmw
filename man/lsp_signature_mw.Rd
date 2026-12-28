@@ -16,9 +16,11 @@ lsp_signature_mw(
 )
 }
 \arguments{
-\item{x}{SpatRaster}
+\item{x}{Single-layer \code{SpatRaster} with integer class codes.}
 
-\item{window}{Moving window matrix.}
+\item{window}{Numeric matrix with an odd number of rows and columns.
+Use one positive value for included cells and zero or \code{NA} elsewhere.
+Circular masks from \code{\link[terra:focalMat]{terra::focalMat()}} can be used directly.}
 
 \item{neighbourhood}{The number of directions in which cell adjacencies are considered as neighbours: 4 (rook's case) or 8 (queen's case). The default is 4.}
 
@@ -26,7 +28,8 @@ lsp_signature_mw(
 
 \item{normalization}{Should the output vector be normalized? Either "none" or "pdf". The "pdf" option normalizes a vector to sum to one. The default is "pdf".}
 
-\item{classes}{Which classes (categories) should be analyzed? The default is NULL, which means that the classes are calculated directly from the input data and all of them are used in the calculations.}
+\item{classes}{Which classes (categories) should be analyzed? The default is NULL, which means that the classes are calculated directly from the input data and all of them are used in the calculations.
+When comparing rasters, supply the same class codes in the same order.}
 
 \item{threshold}{Maximum fraction of missing cells allowed in the window (0 to 1).
 Masked positions are excluded. Outside the raster, cells are missing by default.

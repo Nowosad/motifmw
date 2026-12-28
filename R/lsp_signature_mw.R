@@ -2,12 +2,15 @@
 #'
 #' Calculates the co-occurrence vector (cove) spatial signature in a moving window based on a provided categorical raster and a window matrix.
 #'
-#' @param x SpatRaster
-#' @param window Moving window matrix.
+#' @param x Single-layer `SpatRaster` with integer class codes.
+#' @param window Numeric matrix with an odd number of rows and columns.
+#'   Use one positive value for included cells and zero or `NA` elsewhere.
+#'   Circular masks from [terra::focalMat()] can be used directly.
 #' @param neighbourhood The number of directions in which cell adjacencies are considered as neighbours: 4 (rook's case) or 8 (queen's case). The default is 4.
 #' @param ordered The type of pairs considered. Either "ordered" (TRUE) or "unordered" (FALSE). The default is FALSE.
 #' @param normalization Should the output vector be normalized? Either "none" or "pdf". The "pdf" option normalizes a vector to sum to one. The default is "pdf".
 #' @param classes Which classes (categories) should be analyzed? The default is NULL, which means that the classes are calculated directly from the input data and all of them are used in the calculations.
+#'   When comparing rasters, supply the same class codes in the same order.
 #' @param threshold Maximum fraction of missing cells allowed in the window (0 to 1).
 #'   Masked positions are excluded. Outside the raster, cells are missing by default.
 #'   A missing focal cell always returns `NA`. With no valid pairs, `"pdf"` returns

@@ -1,6 +1,6 @@
 Package: motifmw
 Title: Local Pattern Analysis in Moving Window
-Version: 0.0.1
+Version: 0.0.2
 Authors@R: c(
     person(given = "Jakub", family = "Nowosad", 
     role = c("aut", "cre"),
@@ -19,14 +19,14 @@ LinkingTo:
     RcppArmadillo,
     comat
 Imports: 
-    comat,
+    comat (>= 0.9.7),
     Rcpp,
-    terra
+    terra (>= 1.5-21)
 Suggests: 
     knitr,
     rmarkdown,
     testthat (>= 3.0.0)
 VignetteBuilder: knitr
 Config/testthat/edition: 3
-URL: http://jakubnowosad.com/motifmw/
+URL: https://jakubnowosad.com/motifmw/
 BugReports: https://github.com/Nowosad/motifmw/issues

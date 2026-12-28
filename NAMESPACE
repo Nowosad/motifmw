@@ -2,4 +2,5 @@
 
 export(lsp_signature_mw)
 importFrom(Rcpp,sourceCpp)
+importFrom(comat,get_cove)
 useDynLib(motifmw, .registration = TRUE)

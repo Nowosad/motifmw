@@ -11,10 +11,8 @@ experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](h
 coverage](https://codecov.io/gh/Nowosad/motifmw/branch/main/graph/badge.svg)](https://app.codecov.io/gh/Nowosad/motifmw?branch=main)
 <!-- badges: end -->
 
-The goal of **motifmw** is to describe spatial patterns of categorical
-raster data for any defined moving window. Patterns are described
-quantitatively using built-in signatures based on a co-occurrence
-matrix.
+**motifmw** calculates a co-occurrence vector for each cell of a categorical raster.
+Each output layer gives the proportion or count of one class pair in the surrounding window.
 
 ## Installation
 
@@ -54,6 +52,14 @@ plot(result)
 ```
 
 <img src="man/figures/README-unnamed-chunk-2-2.png" width="100%" />
+
+For a circular window, pass the mask from `terra::focalMat()` directly.
+Set `threshold = 0` to keep only windows with no missing cells inside the circle.
+
+``` r
+circle = focalMat(r, d = 1, type = "circle")
+result_circle = lsp_signature_mw(r, circle, threshold = 0)
+```
 
 ## Extended example
 
