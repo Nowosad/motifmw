@@ -24,8 +24,8 @@ BEGIN_RCPP
 END_RCPP
 }
 // mw_cove_terra
-NumericMatrix mw_cove_terra(IntegerVector x, NumericMatrix raster_window, arma::imat directions, std::vector<int> classes, bool ordered, std::string normalization, size_t ni, size_t nw);
-RcppExport SEXP _motifmw_mw_cove_terra(SEXP xSEXP, SEXP raster_windowSEXP, SEXP directionsSEXP, SEXP classesSEXP, SEXP orderedSEXP, SEXP normalizationSEXP, SEXP niSEXP, SEXP nwSEXP) {
+NumericMatrix mw_cove_terra(IntegerVector x, NumericMatrix raster_window, arma::imat directions, std::vector<int> classes, bool ordered, std::string normalization, double threshold, size_t ni, size_t nw);
+RcppExport SEXP _motifmw_mw_cove_terra(SEXP xSEXP, SEXP raster_windowSEXP, SEXP directionsSEXP, SEXP classesSEXP, SEXP orderedSEXP, SEXP normalizationSEXP, SEXP thresholdSEXP, SEXP niSEXP, SEXP nwSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -35,16 +35,17 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< std::vector<int> >::type classes(classesSEXP);
     Rcpp::traits::input_parameter< bool >::type ordered(orderedSEXP);
     Rcpp::traits::input_parameter< std::string >::type normalization(normalizationSEXP);
+    Rcpp::traits::input_parameter< double >::type threshold(thresholdSEXP);
     Rcpp::traits::input_parameter< size_t >::type ni(niSEXP);
     Rcpp::traits::input_parameter< size_t >::type nw(nwSEXP);
-    rcpp_result_gen = Rcpp::wrap(mw_cove_terra(x, raster_window, directions, classes, ordered, normalization, ni, nw));
+    rcpp_result_gen = Rcpp::wrap(mw_cove_terra(x, raster_window, directions, classes, ordered, normalization, threshold, ni, nw));
     return rcpp_result_gen;
 END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
     {"_motifmw_triangular_index", (DL_FUNC) &_motifmw_triangular_index, 2},
-    {"_motifmw_mw_cove_terra", (DL_FUNC) &_motifmw_mw_cove_terra, 8},
+    {"_motifmw_mw_cove_terra", (DL_FUNC) &_motifmw_mw_cove_terra, 9},
     {NULL, NULL, 0}
 };
 

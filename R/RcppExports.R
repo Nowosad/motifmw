@@ -5,7 +5,7 @@ triangular_index <- function(r, c) {
     .Call(`_motifmw_triangular_index`, r, c)
 }
 
-mw_cove_terra <- function(x, raster_window, directions, classes, ordered, normalization, ni, nw) {
-    .Call(`_motifmw_mw_cove_terra`, x, raster_window, directions, classes, ordered, normalization, ni, nw)
+mw_cove_terra <- function(x, raster_window, directions, classes, ordered, normalization, threshold, ni, nw) {
+    .Call(`_motifmw_mw_cove_terra`, x, raster_window, directions, classes, ordered, normalization, threshold, ni, nw)
 }
 

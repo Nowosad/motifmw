@@ -11,6 +11,7 @@ lsp_signature_mw(
   ordered = FALSE,
   normalization = "pdf",
   classes = NULL,
+  threshold = 1,
   ...
 )
 }
@@ -26,6 +27,11 @@ lsp_signature_mw(
 \item{normalization}{Should the output vector be normalized? Either "none" or "pdf". The "pdf" option normalizes a vector to sum to one. The default is "pdf".}
 
 \item{classes}{Which classes (categories) should be analyzed? The default is NULL, which means that the classes are calculated directly from the input data and all of them are used in the calculations.}
+
+\item{threshold}{Maximum fraction of missing cells allowed in the window (0 to 1).
+Masked positions are excluded. Outside the raster, cells are missing by default.
+A missing focal cell always returns \code{NA}. With no valid pairs, \code{"pdf"} returns
+\code{NA} and \code{"none"} returns zero counts.}
 
 \item{...}{Additional argument to \code{\link[terra:focalCpp]{terra::focalCpp()}}}
 }

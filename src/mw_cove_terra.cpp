@@ -19,10 +19,11 @@ int triangular_index(int r, int c) {
 // [[Rcpp::export]]
 NumericMatrix mw_cove_terra(IntegerVector x, NumericMatrix raster_window,
                      arma::imat directions, std::vector<int> classes,
-                     bool ordered, std::string normalization,
+                     bool ordered, std::string normalization, double threshold,
                      size_t ni, size_t nw) {
     int nrows = raster_window.nrow();
     int ncols = raster_window.ncol();
+    double window_size = sum(raster_window != 0);
     int cove_len;
     if (ordered){
       cove_len = classes.size() * classes.size();
@@ -40,12 +41,18 @@ NumericMatrix mw_cove_terra(IntegerVector x, NumericMatrix raster_window,
       if (xw[nw / 2] == NA_INTEGER){
          continue;
       }
+      int missing = 0;
       for (int i = 0; i < nrows; i++) {
         for (int j = 0; j < ncols; j++) {
-          values_in_window(i, j) = raster_window(i, j) ? xw[i * ncols + j] : NA_INTEGER;
+          bool included = raster_window(i, j) != 0;
+          int value = xw[i * ncols + j];
+          values_in_window(i, j) = included ? value : NA_INTEGER;
+          if (included && value == NA_INTEGER) missing++;
         }
       }
+      if (missing / window_size > threshold) continue;
       IntegerMatrix coma = comat::rcpp_get_coma_internal(values_in_window, directions, classes);
+      if (normalization == "pdf" && is_true(all(coma == 0))) continue;
       NumericVector cove = comat::rcpp_get_cove(coma, ordered, normalization);
       out(i, _) = cove;
     }

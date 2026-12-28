@@ -34,3 +34,17 @@ test_that("circular masks preserve zero-coded categories", {
 test_that("multilayer rasters are rejected", {
   expect_error(lsp_signature_mw(c(r, r), sw), "single-layer")
 })
+
+test_that("threshold counts missing cells and edges inside the mask", {
+  at_limit = lsp_signature_mw(r, cw, threshold = 2/5)
+  below = lsp_signature_mw(r, cw, threshold = 0.39)
+  expect_equal(terra::values(at_limit), terra::values(r_cw))
+  expect_true(all(is.na(terra::values(below))))
+})
+
+test_that("an isolated cell has zero counts and no probability distribution", {
+  x = terra::rast(matrix(NA_real_, 3, 3))
+  x[5] = 1
+  expect_true(is.na(terra::values(lsp_signature_mw(x, sw))[5]))
+  expect_equal(terra::values(lsp_signature_mw(x, sw, normalization = "none"))[5], 0)
+})
