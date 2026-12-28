@@ -91,6 +91,7 @@ This leaves 980 by 980 cells for comparison.
 
 
 ```r
+classes = union(unique(lc92)[[1]], unique(lc18)[[1]])
 lc92s = motifmw::lsp_signature_mw(x = lc92, window = window, classes = classes, threshold = 0)
 lc18s = motifmw::lsp_signature_mw(x = lc18, window = window, classes = classes, threshold = 0)
 ```
