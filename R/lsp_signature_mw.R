@@ -22,13 +22,25 @@
 #' result
 lsp_signature_mw = function(x, window, neighbourhood = 4, ordered = FALSE, normalization = "pdf", classes = NULL, ...){
   # prepare arguments
+  if (terra::nlyr(x) != 1) stop("`x` must be a single-layer SpatRaster.", call. = FALSE)
+  normalization = match.arg(normalization, c("pdf", "none"))
   directions = as.matrix(neighbourhood)
+  if (terra::is.factor(x)) levels(x) = NULL
   if (is.null(classes)) classes = terra::unique(x)[[1]]
-  # prepare window (-1 is a replacement for NA)
-  window[is.na(window)] = -1
-  if (any(classes %in% -1)) stop("It is not possible to have a class of `-1` in the input data", call. = FALSE)
+  if (!is.numeric(classes) || any(!is.finite(classes) | classes != trunc(classes))) {
+    stop("`classes` must contain integer class codes.", call. = FALSE)
+  }
+  # prepare window
+  if (!is.matrix(window) || !is.numeric(window) || any(dim(window) %% 2 == 0)) {
+    stop("`window` must be a numeric matrix with odd dimensions.", call. = FALSE)
+  }
+  window[is.na(window)] = 0
+  weights = unique(window[window != 0])
+  if (length(weights) != 1 || !is.finite(weights) || weights <= 0) {
+    stop("Use one positive value for included cells and zero or NA elsewhere.", call. = FALSE)
+  }
   # run the code
-  terra::focalCpp(x = x, w = window, fun = mw_cove_terra, raster_window = window,
+  terra::focalCpp(x = x, w = dim(window), fun = mw_cove_terra, raster_window = window,
                   directions = directions, classes = classes, ordered = ordered,
                   normalization = normalization, ...)
 }

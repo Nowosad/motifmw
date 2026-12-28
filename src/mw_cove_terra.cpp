@@ -42,7 +42,7 @@ NumericMatrix mw_cove_terra(IntegerVector x, NumericMatrix raster_window,
       }
       for (int i = 0; i < nrows; i++) {
         for (int j = 0; j < ncols; j++) {
-          values_in_window(i, j) = xw[i * ncols + j];
+          values_in_window(i, j) = raster_window(i, j) ? xw[i * ncols + j] : NA_INTEGER;
         }
       }
       IntegerMatrix coma = comat::rcpp_get_coma_internal(values_in_window, directions, classes);

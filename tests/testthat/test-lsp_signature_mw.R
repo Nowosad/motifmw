@@ -24,3 +24,13 @@ test_that("circle window works", {
   expect_equal(c(0, 0.5, 0.5, 0, 0, 0.5, 0.5, 0), interactions_12)
   expect_equal(c(1, 1, 1), terra::global(r_cw, fun = "isNA")[[1]])
 })
+
+test_that("circular masks preserve zero-coded categories", {
+  x = terra::as.factor(r - 1)
+  result = lsp_signature_mw(x, terra::focalMat(x, 1, type = "circle"))
+  expect_equal(terra::values(result), terra::values(r_cw))
+})
+
+test_that("multilayer rasters are rejected", {
+  expect_error(lsp_signature_mw(c(r, r), sw), "single-layer")
+})
