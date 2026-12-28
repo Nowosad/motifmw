@@ -45,7 +45,7 @@ NumericMatrix mw_cove_terra(IntegerVector x, NumericMatrix raster_window,
           values_in_window(i, j) = xw[i * ncols + j];
         }
       }
-      IntegerMatrix coma = comat::rcpp_get_coma_internal(values_in_window, directions, classes = classes);
+      IntegerMatrix coma = comat::rcpp_get_coma_internal(values_in_window, directions, classes);
       NumericVector cove = comat::rcpp_get_cove(coma, ordered, normalization);
       out(i, _) = cove;
     }
